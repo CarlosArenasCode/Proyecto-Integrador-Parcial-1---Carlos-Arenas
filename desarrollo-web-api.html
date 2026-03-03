@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Desarrollo de Web API - Endpoints, métodos HTTP y autenticación en Café Aromática.">
+    <title>Desarrollo de Web API | Café Aromática</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ========== BARRA DE NAVEGACIÓN ========== -->
+    <nav class="barra-navegacion">
+        <div class="contenedor contenido-navegacion">
+            <a class="logotipo" href="index.html">☕ Café <span>Aromática</span></a>
+            <button class="boton-menu-movil" id="botonMenuMovil"><i class="fas fa-bars"></i></button>
+
+            <div class="enlaces-navegacion" id="enlacesNavegacion">
+                <a class="enlace-nav" href="index.html">Inicio</a>
+
+                <div class="contenedor-desplegable">
+                    <a class="enlace-nav activo" href="#">Temas <i class="fas fa-chevron-down texto-pequeno"></i></a>
+                    <div class="menu-desplegable">
+                        <a class="elemento-desplegable" href="tecnologias-web-api.html">Tecnologías de Web APIs</a>
+                        <a class="elemento-desplegable" href="microservicios.html">Microservicios</a>
+                        <a class="elemento-desplegable activo" href="desarrollo-web-api.html">Desarrollo de Web API</a>
+                        <a class="elemento-desplegable" href="contenedores.html">Manejo de Contenedores</a>
+                        <a class="elemento-desplegable" href="nube.html">Desarrollo en la Nube</a>
+                    </div>
+                </div>
+
+                <a class="enlace-nav" href="index.html#contacto">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== PORTADA INTERNA ========== -->
+    <header class="portada" style="min-height: 50vh;">
+        <div class="contenedor">
+            <span class="insignia insignia-verde margen-abajo-pequeno">Tema 3</span>
+            <h1 class="titulo-portada">Desarrollo de <span>Web API</span></h1>
+            <p class="texto-portada">Aprende a crear APIs robustas, seguras y bien documentadas para tus aplicaciones.
+            </p>
+        </div>
+    </header>
+
+    <!-- ========== CONTENIDO ========== -->
+    <section class="seccion">
+        <div class="contenedor">
+            <div class="rejilla rejilla-asimetrica">
+
+                <!-- Artículo Principal -->
+                <div>
+                    <!-- Sección 1 -->
+                    <article class="articulo animacion-subir">
+                        <h3><i class="fas fa-code"></i> ¿Qué implica desarrollar una Web API?</h3>
+                        <p>El desarrollo de una <strong>Web API</strong> implica diseñar, construir y mantener
+                            interfaces que permitan a otras aplicaciones consumir datos y funcionalidades de tu sistema.
+                            Es como crear el menú y el sistema de pedidos de nuestra cafetería: debe ser claro,
+                            eficiente y confiable.</p>
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&h=350&fit=crop"
+                            style="border-radius: var(--radio-grande); width: 100%; margin: 20px 0;"
+                            alt="Desarrollo de código">
+                    </article>
+
+                    <!-- Sección 2 -->
+                    <article class="articulo animacion-subir" style="animation-delay: 0.1s;">
+                        <h3><i class="fas fa-route"></i> Diseño de Endpoints</h3>
+                        <p>Un buen diseño de endpoints sigue convenciones claras y predecibles. La URL debe representar
+                            un recurso (sustantivo) y el método HTTP define la acción:</p>
+
+                        <table class="tabla-datos">
+                            <thead>
+                                <tr>
+                                    <th>Método</th>
+                                    <th>Endpoint</th>
+                                    <th>Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="insignia insignia-verde">GET</span></td>
+                                    <td>/api/cafes</td>
+                                    <td>Listar todos los cafés</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="insignia insignia-verde">GET</span></td>
+                                    <td>/api/cafes/:id</td>
+                                    <td>Obtener un café específico</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="insignia insignia-azul">POST</span></td>
+                                    <td>/api/cafes</td>
+                                    <td>Crear un nuevo café</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="insignia insignia-amarilla">PUT</span></td>
+                                    <td>/api/cafes/:id</td>
+                                    <td>Actualizar un café</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="insignia insignia-roja">DELETE</span></td>
+                                    <td>/api/cafes/:id</td>
+                                    <td>Eliminar un café</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p>Buenas prácticas: usar nombres en plural, versionar la API (/api/v1/), y devolver códigos de
+                            estado HTTP apropiados (200, 201, 400, 404, 500).</p>
+                    </article>
+
+                    <!-- Sección 3 -->
+                    <article class="articulo animacion-subir" style="animation-delay: 0.2s;">
+                        <h3><i class="fas fa-shield-alt"></i> Autenticación y Autorización</h3>
+                        <p>Proteger tu API es esencial. Los métodos más comunes son:</p>
+                        <ul>
+                            <li><strong>API Keys:</strong> un token único por cliente. Simple pero limitado en
+                                seguridad.</li>
+                            <li><strong>JWT (JSON Web Tokens):</strong> tokens firmados que contienen información del
+                                usuario. Populares en aplicaciones modernas.</li>
+                            <li><strong>OAuth 2.0:</strong> estándar para autorización delegada. Permite a usuarios
+                                otorgar acceso sin compartir credenciales.</li>
+                            <li><strong>Basic Auth:</strong> usuario y contraseña codificados en Base64. Solo
+                                recomendable sobre HTTPS.</li>
+                        </ul>
+                    </article>
+
+                    <!-- Sección 4 -->
+                    <article class="articulo animacion-subir" style="animation-delay: 0.3s;">
+                        <h3><i class="fas fa-check-circle"></i> Validación y Manejo de Errores</h3>
+                        <p>Una API profesional valida todos los datos de entrada y responde con errores claros:</p>
+                        <ul>
+                            <li><strong>Validar tipos de datos</strong> (string, number, date)</li>
+                            <li><strong>Validar campos requeridos</strong> antes de procesar</li>
+                            <li><strong>Sanitizar entradas</strong> para prevenir inyecciones</li>
+                            <li><strong>Respuestas de error consistentes</strong> con código, mensaje y detalles</li>
+                        </ul>
+                        <img src="https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=800&h=350&fit=crop"
+                            style="border-radius: var(--radio-grande); width: 100%; margin: 20px 0;"
+                            alt="Testing de código">
+                    </article>
+
+                    <!-- Sección 5 -->
+                    <article class="articulo animacion-subir" style="animation-delay: 0.4s;">
+                        <h3><i class="fas fa-book"></i> Documentación con Swagger/OpenAPI</h3>
+                        <p><strong>Swagger</strong> (OpenAPI Specification) es el estándar para documentar APIs REST.
+                            Genera una interfaz interactiva donde los desarrolladores pueden explorar y probar los
+                            endpoints directamente desde el navegador.</p>
+                        <p>Beneficios de documentar tu API:</p>
+                        <ul>
+                            <li>Facilita la integración para otros desarrolladores</li>
+                            <li>Sirve como contrato entre frontend y backend</li>
+                            <li>Permite generar código de cliente automáticamente</li>
+                            <li>Mejora la comunicación en equipos grandes</li>
+                        </ul>
+                    </article>
+
+                    <!-- Video -->
+                    <article class="articulo animacion-subir" style="animation-delay: 0.5s;">
+                        <h3><i class="fas fa-video"></i> Video de Apoyo</h3>
+                        <p>Tutorial práctico sobre desarrollo de Web APIs:</p>
+                        <div class="contenedor-video">
+                            <iframe src="https://www.youtube.com/embed/GhrvZ5nUWNg" title="Desarrollo de Web API"
+                                allowfullscreen></iframe>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- Barra Lateral -->
+                <div>
+                    <div class="barra-lateral articulo" style="padding: 30px;">
+                        <h4 class="texto-principal margen-abajo-medio">Códigos HTTP</h4>
+                        <ul style="padding: 0; margin-bottom: 20px; font-size: 0.9rem;">
+                            <li><strong>200</strong> — OK</li>
+                            <li><strong>201</strong> — Creado</li>
+                            <li><strong>400</strong> — Solicitud incorrecta</li>
+                            <li><strong>401</strong> — No autorizado</li>
+                            <li><strong>403</strong> — Prohibido</li>
+                            <li><strong>404</strong> — No encontrado</li>
+                            <li><strong>500</strong> — Error del servidor</li>
+                        </ul>
+
+                        <div class="divisor-seccion" style="margin: 30px 0;"></div>
+
+                        <h4 class="texto-principal margen-abajo-medio">Otros Temas</h4>
+                        <ul class="pie-enlaces" style="padding:0; margin:0;">
+                            <li><a href="tecnologias-web-api.html">→ Tecnologías de Web APIs</a></li>
+                            <li><a href="microservicios.html">→ Microservicios</a></li>
+                            <li><a href="contenedores.html">→ Manejo de Contenedores</a></li>
+                            <li><a href="nube.html">→ Desarrollo en la Nube</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PIE DE PÁGINA ========== -->
+    <footer class="pie-pagina">
+        <div class="contenedor">
+            <div class="contenedor-pie">
+                <div class="pie-columna">
+                    <h5>☕ Café Aromática</h5>
+                    <p class="texto-secundario texto-pequeno">El punto de encuentro entre el buen café artesanal y el
+                        aprendizaje tecnológico.</p>
+                </div>
+                <div class="pie-columna">
+                    <h5>Temas</h5>
+                    <ul class="pie-enlaces">
+                        <li><a href="tecnologias-web-api.html">Tecnologías API</a></li>
+                        <li><a href="microservicios.html">Microservicios</a></li>
+                        <li><a href="desarrollo-web-api.html">Desarrollo API</a></li>
+                        <li><a href="contenedores.html">Contenedores</a></li>
+                        <li><a href="nube.html">Nube</a></li>
+                    </ul>
+                </div>
+                <div class="pie-columna">
+                    <h5>Contacto</h5>
+                    <ul class="pie-enlaces">
+                        <li><a href="#"><i class="fas fa-map-marker-alt" style="width:20px;"></i> CDMX, México</a></li>
+                        <li><a href="#"><i class="fas fa-envelope" style="width:20px;"></i> hola@cafearomatica.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pie-creditos">
+                © 2026 Café Aromática. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

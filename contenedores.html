@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manejo de Contenedores - Docker, imágenes y docker-compose en Café Aromática.">
+    <title>Manejo de Contenedores | Café Aromática</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ========== BARRA DE NAVEGACIÓN ========== -->
+    <nav class="barra-navegacion">
+        <div class="contenedor contenido-navegacion">
+            <a class="logotipo" href="index.html">☕ Café <span>Aromática</span></a>
+            <button class="boton-menu-movil" id="botonMenuMovil"><i class="fas fa-bars"></i></button>
+
+            <div class="enlaces-navegacion" id="enlacesNavegacion">
+                <a class="enlace-nav" href="index.html">Inicio</a>
+
+                <div class="contenedor-desplegable">
+                    <a class="enlace-nav activo" href="#">Temas <i class="fas fa-chevron-down texto-pequeno"></i></a>
+                    <div class="menu-desplegable">
+                        <a class="elemento-desplegable" href="tecnologias-web-api.html">Tecnologías de Web APIs</a>
+                        <a class="elemento-desplegable" href="microservicios.html">Microservicios</a>
+                        <a class="elemento-desplegable" href="desarrollo-web-api.html">Desarrollo de Web API</a>
+                        <a class="elemento-desplegable activo" href="contenedores.html">Manejo de Contenedores</a>
+                        <a class="elemento-desplegable" href="nube.html">Desarrollo en la Nube</a>
+                    </div>
+                </div>
+
+                <a class="enlace-nav" href="index.html#contacto">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== PORTADA INTERNA ========== -->
+    <header class="portada" style="min-height: 50vh;">
+        <div class="contenedor">
+            <span class="insignia insignia-amarilla margen-abajo-pequeno">Tema 4</span>
+            <h1 class="titulo-portada">Manejo de <span>Contenedores</span></h1>
+            <p class="texto-portada">Docker y la revolución de los contenedores: empaqueta, despliega y escala tus
+                aplicaciones.</p>
+        </div>
+    </header>
+
+    <!-- ========== CONTENIDO ========== -->
+    <section class="seccion">
+        <div class="contenedor">
+            <div class="rejilla rejilla-asimetrica">
+
+                <!-- Artículo Principal -->
+                <div>
+                    <!-- Sección 1 -->
+                    <article class="articulo animacion-subir">
+                        <h3><i class="fas fa-box"></i> ¿Qué es un Contenedor?</h3>
+                        <p>Un <strong>contenedor</strong> es una unidad estándar de software que empaqueta el código de
+                            una aplicación junto con todas sus dependencias, bibliotecas y configuraciones necesarias
+                            para ejecutarla de forma consistente en cualquier entorno.</p>
+                        <p>Piensa en ello como los vasos de café para llevar de nuestra cafetería: el café (aplicación)
+                            va empaquetado con todo lo necesario (vaso, tapa, manga) para que se disfrute igual sin
+                            importar dónde lo lleves.</p>
+                        <img src="https://images.unsplash.com/photo-1605745341112-85968b19335b?w=800&h=350&fit=crop"
+                            style="border-radius: var(--radio-grande); width: 100%; margin: 20px 0;"
+                            alt="Contenedores de software">
+                    </article>
+
+                    <!-- Sección 2 -->
+                    <article class="articulo animacion-subir" style="animation-delay: 0.1s;">
+                        <h3><i class="fab fa-docker"></i> Docker: El Estándar</h3>
+                        <p><strong>Docker</strong> es la plataforma líder para crear, desplegar y ejecutar contenedores.
+                            Sus componentes principales son:</p>
+                        <ul>
+                            <li><strong>Docker Engine:</strong> el motor que ejecuta los contenedores en tu máquina.
+                            </li>
+                            <li><strong>Dockerfile:</strong> un archivo de texto con instrucciones para construir una
+                                imagen.</li>
+                            <li><strong>Docker Image:</strong> plantilla de solo lectura con todo lo necesario para
+                                ejecutar la aplicación.</li>
+                            <li><strong>Docker Container:</strong> instancia en ejecución de una imagen.</li>
+                            <li><strong>Docker Hub:</strong> repositorio público de imágenes listas para usar.</li>
+                        </ul>
+                    </article>
+
+                    <!-- Sección 3 -->
+                    <article class="articulo animacion-subir" style="animation-delay: 0.2s;">
+                        <h3><i class="fas fa-file-alt"></i> Ejemplo de Dockerfile</h3>
+                        <p>Un Dockerfile típico para una aplicación Node.js:</p>
+                        <div class="caja-codigo">
+                            <span style="color:var(--color-principal);"># Imagen base</span><br>
+                            FROM node:18-alpine<br><br>
+                            <span style="color:var(--color-principal);"># Directorio de trabajo</span><br>
+                            WORKDIR /app<br><br>
+                            <span style="color:var(--color-principal);"># Copiar dependencias</span><br>
+                            COPY package*.json ./<br>
+                            RUN npm install<br><br>
+                            <span style="color:var(--color-principal);"># Copiar código fuente</span><br>
+                            COPY . .<br><br>
+                            <span style="color:var(--color-principal);"># Exponer puerto</span><br>
+                            EXPOSE 3000<br><br>
+                            <span style="color:var(--color-principal);"># Comando de inicio</span><br>
+                            CMD ["node", "server.js"]
+                        </div>
+                    </article>
+
+                    <!-- Sección 4 -->
+                    <article class="articulo animacion-subir" style="animation-delay: 0.3s;">
+                        <h3><i class="fas fa-layer-group"></i> Docker Compose</h3>
+                        <p><strong>Docker Compose</strong> permite definir y ejecutar aplicaciones multi-contenedor. Con
+                            un archivo <code>docker-compose.yml</code> puedes configurar todos los servicios de tu
+                            aplicación (web, base de datos, cache) y levantarlos con un solo comando.</p>
+                        <p>Ventajas de Docker Compose:</p>
+                        <ul>
+                            <li>Define todo el stack en un solo archivo</li>
+                            <li>Redes internas automáticas entre servicios</li>
+                            <li>Variables de entorno centralizadas</li>
+                            <li>Fácil replicación del entorno de desarrollo</li>
+                        </ul>
+                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=350&fit=crop"
+                            style="border-radius: var(--radio-grande); width: 100%; margin: 20px 0;"
+                            alt="Infraestructura">
+                    </article>
+
+                    <!-- Sección 5 -->
+                    <article class="articulo animacion-subir" style="animation-delay: 0.4s;">
+                        <h3><i class="fas fa-exchange-alt"></i> Contenedores vs. Máquinas Virtuales</h3>
+                        <div class="rejilla rejilla-mitad">
+                            <div
+                                style="background:var(--color-fondo); padding: 20px; border-radius: var(--radio); border: 1px solid var(--color-superficie-clara);">
+                                <h4 class="texto-principal margen-abajo-pequeno"><i class="fas fa-box"></i> Contenedores
+                                </h4>
+                                <ul style="margin-bottom:0; font-size: 0.95rem;">
+                                    <li>Comparten el kernel del SO</li>
+                                    <li>Arranque en segundos</li>
+                                    <li>Ligeros (MB)</li>
+                                    <li>Mayor densidad por servidor</li>
+                                </ul>
+                            </div>
+                            <div
+                                style="background:var(--color-fondo); padding: 20px; border-radius: var(--radio); border: 1px solid var(--color-superficie-clara);">
+                                <h4 class="texto-principal margen-abajo-pequeno"><i class="fas fa-server"></i> Máquinas
+                                    Virtuales</h4>
+                                <ul style="margin-bottom:0; font-size: 0.95rem;">
+                                    <li>SO completo propio</li>
+                                    <li>Arranque en minutos</li>
+                                    <li>Pesadas (GB)</li>
+                                    <li>Mayor aislamiento</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Video -->
+                    <article class="articulo animacion-subir" style="animation-delay: 0.5s;">
+                        <h3><i class="fas fa-video"></i> Video de Apoyo</h3>
+                        <p>Introducción práctica a Docker y contenedores:</p>
+                        <div class="contenedor-video">
+                            <iframe src="https://www.youtube.com/embed/CV_Uf3Dq-EU" title="Docker para principiantes"
+                                allowfullscreen></iframe>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- Barra Lateral -->
+                <div>
+                    <div class="barra-lateral articulo" style="padding: 30px;">
+                        <h4 class="texto-principal margen-abajo-medio">Comandos Docker</h4>
+                        <div class="caja-codigo" style="padding: 15px;">
+                            <p class="margen-abajo-pequeno"><strong>docker build</strong> -t app .</p>
+                            <p class="margen-abajo-pequeno"><strong>docker run</strong> -p 3000:3000 app</p>
+                            <p class="margen-abajo-pequeno"><strong>docker ps</strong></p>
+                            <p class="margen-abajo-pequeno"><strong>docker stop</strong> &lt;id&gt;</p>
+                            <p class="margen-abajo-pequeno"><strong>docker images</strong></p>
+                            <p style="margin:0;"><strong>docker-compose up</strong> -d</p>
+                        </div>
+
+                        <div class="divisor-seccion" style="margin: 30px 0;"></div>
+
+                        <h4 class="texto-principal margen-abajo-medio">Otros Temas</h4>
+                        <ul class="pie-enlaces" style="padding:0; margin:0;">
+                            <li><a href="tecnologias-web-api.html">→ Tecnologías de Web APIs</a></li>
+                            <li><a href="microservicios.html">→ Microservicios</a></li>
+                            <li><a href="desarrollo-web-api.html">→ Desarrollo de Web API</a></li>
+                            <li><a href="nube.html">→ Desarrollo en la Nube</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PIE DE PÁGINA ========== -->
+    <footer class="pie-pagina">
+        <div class="contenedor">
+            <div class="contenedor-pie">
+                <div class="pie-columna">
+                    <h5>☕ Café Aromática</h5>
+                    <p class="texto-secundario texto-pequeno">El punto de encuentro entre el buen café artesanal y el
+                        aprendizaje tecnológico.</p>
+                </div>
+                <div class="pie-columna">
+                    <h5>Temas</h5>
+                    <ul class="pie-enlaces">
+                        <li><a href="tecnologias-web-api.html">Tecnologías API</a></li>
+                        <li><a href="microservicios.html">Microservicios</a></li>
+                        <li><a href="desarrollo-web-api.html">Desarrollo API</a></li>
+                        <li><a href="contenedores.html">Contenedores</a></li>
+                        <li><a href="nube.html">Nube</a></li>
+                    </ul>
+                </div>
+                <div class="pie-columna">
+                    <h5>Contacto</h5>
+                    <ul class="pie-enlaces">
+                        <li><a href="#"><i class="fas fa-map-marker-alt" style="width:20px;"></i> CDMX, México</a></li>
+                        <li><a href="#"><i class="fas fa-envelope" style="width:20px;"></i> hola@cafearomatica.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pie-creditos">
+                © 2026 Café Aromática. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Microservicios - Arquitectura, patrones y ventajas explicadas en Café Aromática.">
+    <title>Microservicios | Café Aromática</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ========== BARRA DE NAVEGACIÓN ========== -->
+    <nav class="barra-navegacion">
+        <div class="contenedor contenido-navegacion">
+            <a class="logotipo" href="index.html">☕ Café <span>Aromática</span></a>
+            <button class="boton-menu-movil" id="botonMenuMovil"><i class="fas fa-bars"></i></button>
+
+            <div class="enlaces-navegacion" id="enlacesNavegacion">
+                <a class="enlace-nav" href="index.html">Inicio</a>
+
+                <div class="contenedor-desplegable">
+                    <a class="enlace-nav activo" href="#">Temas <i class="fas fa-chevron-down texto-pequeno"></i></a>
+                    <div class="menu-desplegable">
+                        <a class="elemento-desplegable" href="tecnologias-web-api.html">Tecnologías de Web APIs</a>
+                        <a class="elemento-desplegable activo" href="microservicios.html">Microservicios</a>
+                        <a class="elemento-desplegable" href="desarrollo-web-api.html">Desarrollo de Web API</a>
+                        <a class="elemento-desplegable" href="contenedores.html">Manejo de Contenedores</a>
+                        <a class="elemento-desplegable" href="nube.html">Desarrollo en la Nube</a>
+                    </div>
+                </div>
+
+                <a class="enlace-nav" href="index.html#contacto">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== PORTADA INTERNA ========== -->
+    <header class="portada" style="min-height: 50vh;">
+        <div class="contenedor">
+            <span class="insignia insignia-azul margen-abajo-pequeno">Tema 2</span>
+            <h1 class="titulo-portada">Arquitectura de <span>Microservicios</span></h1>
+            <p class="texto-portada">Divide y vencerás: cómo construir aplicaciones escalables con servicios
+                independientes.</p>
+        </div>
+    </header>
+
+    <!-- ========== CONTENIDO ========== -->
+    <section class="seccion">
+        <div class="contenedor">
+            <div class="rejilla rejilla-asimetrica">
+
+                <!-- Artículo Principal -->
+                <div>
+                    <!-- Sección 1 -->
+                    <article class="articulo animacion-subir">
+                        <h3><i class="fas fa-cubes"></i> ¿Qué son los Microservicios?</h3>
+                        <p>Los <strong>microservicios</strong> son un estilo de arquitectura de software donde una
+                            aplicación se estructura como un conjunto de servicios pequeños, independientes y
+                            desplegables por separado. Cada servicio se enfoca en una funcionalidad de negocio
+                            específica.</p>
+                        <p>Imagina nuestra cafetería: en lugar de que una sola persona haga todo (tomar pedidos,
+                            preparar café, cobrar, limpiar), cada tarea la realiza un especialista. Así funcionan los
+                            microservicios: cada servicio es un "especialista" en su función.</p>
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=350&fit=crop"
+                            style="border-radius: var(--radio-grande); width: 100%; margin: 20px 0;"
+                            alt="Red de conexiones">
+                    </article>
+
+                    <!-- Sección 2 -->
+                    <article class="articulo animacion-subir" style="animation-delay: 0.1s;">
+                        <h3><i class="fas fa-balance-scale"></i> Monolítico vs. Microservicios</h3>
+                        <div class="rejilla rejilla-mitad">
+                            <div
+                                style="background:var(--color-fondo); padding: 20px; border-radius: var(--radio); border: 1px solid var(--color-superficie-clara);">
+                                <h4 class="texto-principal margen-abajo-pequeno"><i class="fas fa-cube"></i> Monolítico
+                                </h4>
+                                <ul style="margin-bottom:0; font-size: 0.95rem;">
+                                    <li>Una sola unidad de despliegue</li>
+                                    <li>Base de datos compartida</li>
+                                    <li>Escalar todo o nada</li>
+                                    <li>Un fallo puede afectar todo</li>
+                                    <li>Simple de desarrollar inicialmente</li>
+                                </ul>
+                            </div>
+                            <div
+                                style="background:var(--color-fondo); padding: 20px; border-radius: var(--radio); border: 1px solid var(--color-superficie-clara);">
+                                <h4 class="texto-principal margen-abajo-pequeno"><i class="fas fa-cubes"></i>
+                                    Microservicios</h4>
+                                <ul style="margin-bottom:0; font-size: 0.95rem;">
+                                    <li>Servicios independientes</li>
+                                    <li>Base de datos por servicio</li>
+                                    <li>Escalar según necesidad</li>
+                                    <li>Fallos aislados</li>
+                                    <li>Mayor complejidad operativa</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Sección 3 -->
+                    <article class="articulo animacion-subir" style="animation-delay: 0.2s;">
+                        <h3><i class="fas fa-star"></i> Ventajas Clave</h3>
+                        <ul>
+                            <li><strong>Escalabilidad independiente:</strong> escala solo los servicios que lo
+                                necesitan, no toda la aplicación.</li>
+                            <li><strong>Flexibilidad tecnológica:</strong> cada servicio puede usar el lenguaje y la
+                                base de datos más adecuados.</li>
+                            <li><strong>Despliegue independiente:</strong> actualiza un servicio sin afectar los demás.
+                            </li>
+                            <li><strong>Resiliencia:</strong> si un servicio falla, los demás siguen funcionando.</li>
+                            <li><strong>Equipos autónomos:</strong> cada equipo puede desarrollar, probar y desplegar su
+                                servicio de forma independiente.</li>
+                        </ul>
+                    </article>
+
+                    <!-- Sección 4 -->
+                    <article class="articulo animacion-subir" style="animation-delay: 0.3s;">
+                        <h3><i class="fas fa-network-wired"></i> Patrones de Comunicación</h3>
+                        <p>Los microservicios necesitan comunicarse entre sí. Los patrones más comunes son:</p>
+                        <ul>
+                            <li><strong>Síncrona (REST/gRPC):</strong> un servicio hace una solicitud y espera la
+                                respuesta. Simple pero puede crear dependencias.</li>
+                            <li><strong>Asíncrona (Colas de mensajes):</strong> los servicios se comunican a través de
+                                un broker como RabbitMQ o Kafka. Mayor resiliencia y desacoplamiento.</li>
+                            <li><strong>Event-Driven:</strong> los servicios publican eventos y otros los consumen.
+                                Ideal para flujos reactivos.</li>
+                        </ul>
+                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=350&fit=crop"
+                            style="border-radius: var(--radio-grande); width: 100%; margin: 20px 0;"
+                            alt="Infraestructura de red">
+                    </article>
+
+                    <!-- Sección 5 -->
+                    <article class="articulo animacion-subir" style="animation-delay: 0.4s;">
+                        <h3><i class="fas fa-tools"></i> Herramientas Populares</h3>
+                        <div class="rejilla"
+                            style="grid-template-columns: repeat(4, 1fr); gap: 15px; text-align: center;">
+                            <div
+                                style="background:var(--color-fondo); padding: 15px; border-radius: var(--radio); border: 1px solid var(--color-superficie-clara);">
+                                <i class="fas fa-server texto-principal"
+                                    style="font-size:2rem; margin-bottom:10px;"></i>
+                                <p style="font-size:0.85rem; margin:0;"><strong>Spring Boot</strong></p>
+                            </div>
+                            <div
+                                style="background:var(--color-fondo); padding: 15px; border-radius: var(--radio); border: 1px solid var(--color-superficie-clara);">
+                                <i class="fab fa-node-js texto-principal"
+                                    style="font-size:2rem; margin-bottom:10px;"></i>
+                                <p style="font-size:0.85rem; margin:0;"><strong>Node.js</strong></p>
+                            </div>
+                            <div
+                                style="background:var(--color-fondo); padding: 15px; border-radius: var(--radio); border: 1px solid var(--color-superficie-clara);">
+                                <i class="fab fa-docker texto-principal"
+                                    style="font-size:2rem; margin-bottom:10px;"></i>
+                                <p style="font-size:0.85rem; margin:0;"><strong>Docker</strong></p>
+                            </div>
+                            <div
+                                style="background:var(--color-fondo); padding: 15px; border-radius: var(--radio); border: 1px solid var(--color-superficie-clara);">
+                                <i class="fas fa-dharmachakra texto-principal"
+                                    style="font-size:2rem; margin-bottom:10px;"></i>
+                                <p style="font-size:0.85rem; margin:0;"><strong>Kubernetes</strong></p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Video -->
+                    <article class="articulo animacion-subir" style="animation-delay: 0.5s;">
+                        <h3><i class="fas fa-video"></i> Video de Apoyo</h3>
+                        <p>Aprende más sobre la arquitectura de microservicios:</p>
+                        <div class="contenedor-video">
+                            <iframe src="https://www.youtube.com/embed/lL_j7ilk7rc" title="Microservicios explicados"
+                                allowfullscreen></iframe>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- Barra Lateral -->
+                <div>
+                    <div class="barra-lateral articulo" style="padding: 30px;">
+                        <h4 class="texto-principal margen-abajo-medio">Principios</h4>
+                        <ul style="padding: 0; margin-bottom: 20px;">
+                            <li>Responsabilidad única</li>
+                            <li>Autonomía del servicio</li>
+                            <li>Descentralización</li>
+                            <li>Diseño para fallos</li>
+                            <li>Observabilidad</li>
+                            <li>Automatización</li>
+                        </ul>
+
+                        <div class="divisor-seccion" style="margin: 30px 0;"></div>
+
+                        <h4 class="texto-principal margen-abajo-medio">Otros Temas</h4>
+                        <ul class="pie-enlaces" style="padding:0; margin:0;">
+                            <li><a href="tecnologias-web-api.html">→ Tecnologías de Web APIs</a></li>
+                            <li><a href="desarrollo-web-api.html">→ Desarrollo de Web API</a></li>
+                            <li><a href="contenedores.html">→ Manejo de Contenedores</a></li>
+                            <li><a href="nube.html">→ Desarrollo en la Nube</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PIE DE PÁGINA ========== -->
+    <footer class="pie-pagina">
+        <div class="contenedor">
+            <div class="contenedor-pie">
+                <div class="pie-columna">
+                    <h5>☕ Café Aromática</h5>
+                    <p class="texto-secundario texto-pequeno">El punto de encuentro entre el buen café artesanal y el
+                        aprendizaje tecnológico.</p>
+                </div>
+                <div class="pie-columna">
+                    <h5>Temas</h5>
+                    <ul class="pie-enlaces">
+                        <li><a href="tecnologias-web-api.html">Tecnologías API</a></li>
+                        <li><a href="microservicios.html">Microservicios</a></li>
+                        <li><a href="desarrollo-web-api.html">Desarrollo API</a></li>
+                        <li><a href="contenedores.html">Contenedores</a></li>
+                        <li><a href="nube.html">Nube</a></li>
+                    </ul>
+                </div>
+                <div class="pie-columna">
+                    <h5>Contacto</h5>
+                    <ul class="pie-enlaces">
+                        <li><a href="#"><i class="fas fa-map-marker-alt" style="width:20px;"></i> CDMX, México</a></li>
+                        <li><a href="#"><i class="fas fa-envelope" style="width:20px;"></i> hola@cafearomatica.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pie-creditos">
+                © 2026 Café Aromática. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

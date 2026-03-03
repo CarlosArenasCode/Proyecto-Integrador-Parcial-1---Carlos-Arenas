@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Desarrollo en la Nube - IaaS, PaaS, SaaS y estrategias de despliegue en Café Aromática.">
+    <title>Desarrollo en la Nube | Café Aromática</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ========== BARRA DE NAVEGACIÓN ========== -->
+    <nav class="barra-navegacion">
+        <div class="contenedor contenido-navegacion">
+            <a class="logotipo" href="index.html">☕ Café <span>Aromática</span></a>
+            <button class="boton-menu-movil" id="botonMenuMovil"><i class="fas fa-bars"></i></button>
+
+            <div class="enlaces-navegacion" id="enlacesNavegacion">
+                <a class="enlace-nav" href="index.html">Inicio</a>
+
+                <div class="contenedor-desplegable">
+                    <a class="enlace-nav activo" href="#">Temas <i class="fas fa-chevron-down texto-pequeno"></i></a>
+                    <div class="menu-desplegable">
+                        <a class="elemento-desplegable" href="tecnologias-web-api.html">Tecnologías de Web APIs</a>
+                        <a class="elemento-desplegable" href="microservicios.html">Microservicios</a>
+                        <a class="elemento-desplegable" href="desarrollo-web-api.html">Desarrollo de Web API</a>
+                        <a class="elemento-desplegable" href="contenedores.html">Manejo de Contenedores</a>
+                        <a class="elemento-desplegable activo" href="nube.html">Desarrollo en la Nube</a>
+                    </div>
+                </div>
+
+                <a class="enlace-nav" href="index.html#contacto">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== PORTADA INTERNA ========== -->
+    <header class="portada" style="min-height: 50vh;">
+        <div class="contenedor">
+            <span class="insignia insignia-roja margen-abajo-pequeno">Tema 5</span>
+            <h1 class="titulo-portada">Desarrollo en <span>la Nube</span></h1>
+            <p class="texto-portada">Lleva tus aplicaciones al siguiente nivel con la computación en la nube.</p>
+        </div>
+    </header>
+
+    <!-- ========== CONTENIDO ========== -->
+    <section class="seccion">
+        <div class="contenedor">
+            <div class="rejilla rejilla-asimetrica">
+
+                <!-- Artículo Principal -->
+                <div>
+                    <!-- Sección 1 -->
+                    <article class="articulo animacion-subir">
+                        <h3><i class="fas fa-cloud"></i> ¿Qué es la Computación en la Nube?</h3>
+                        <p>La <strong>computación en la nube</strong> (cloud computing) es la entrega de servicios de
+                            cómputo — servidores, almacenamiento, bases de datos, redes, software — a través de Internet
+                            ("la nube"). En lugar de comprar y mantener hardware propio, alquilas recursos según tu
+                            necesidad.</p>
+                        <p>Es como alquilar un espacio para tu cafetería en lugar de construir un edificio desde cero:
+                            pagas por lo que usas y puedes expandirte o reducirte según la demanda.</p>
+                        <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=800&h=350&fit=crop"
+                            style="border-radius: var(--radio-grande); width: 100%; margin: 20px 0;"
+                            alt="Computación en la nube">
+                    </article>
+
+                    <!-- Sección 2 -->
+                    <article class="articulo animacion-subir" style="animation-delay: 0.1s;">
+                        <h3><i class="fas fa-layer-group"></i> Modelos de Servicio</h3>
+                        <p>La nube se ofrece en tres modelos principales, cada uno con diferente nivel de control:</p>
+                        <div class="rejilla rejilla-tercios margen-arriba-medio">
+                            <div
+                                style="background:var(--color-fondo); padding: 20px; border-radius: var(--radio); border: 1px solid var(--color-superficie-clara); text-align: center;">
+                                <i class="fas fa-server texto-principal" style="font-size:2.5rem;"></i>
+                                <h4 class="texto-principal margen-arriba-medio margen-abajo-pequeno">IaaS</h4>
+                                <p style="font-size:0.85rem; margin-bottom: 5px;">Infraestructura como Servicio.
+                                    Máquinas virtuales, redes y almacenamiento.</p>
+                                <small class="texto-secundario">Ej: AWS EC2, Azure VMs</small>
+                            </div>
+                            <div
+                                style="background:var(--color-fondo); padding: 20px; border-radius: var(--radio); border: 1px solid var(--color-superficie-clara); text-align: center;">
+                                <i class="fas fa-cogs texto-principal" style="font-size:2.5rem;"></i>
+                                <h4 class="texto-principal margen-arriba-medio margen-abajo-pequeno">PaaS</h4>
+                                <p style="font-size:0.85rem; margin-bottom: 5px;">Plataforma como Servicio. Entorno
+                                    completo para desarrollar aplicaciones.</p>
+                                <small class="texto-secundario">Ej: Heroku, App Engine</small>
+                            </div>
+                            <div
+                                style="background:var(--color-fondo); padding: 20px; border-radius: var(--radio); border: 1px solid var(--color-superficie-clara); text-align: center;">
+                                <i class="fas fa-laptop texto-principal" style="font-size:2.5rem;"></i>
+                                <h4 class="texto-principal margen-arriba-medio margen-abajo-pequeno">SaaS</h4>
+                                <p style="font-size:0.85rem; margin-bottom: 5px;">Software como Servicio. Apps listas
+                                    para usar desde el navegador.</p>
+                                <small class="texto-secundario">Ej: Google Workspace, Slack</small>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Sección 3 -->
+                    <article class="articulo animacion-subir" style="animation-delay: 0.2s;">
+                        <h3><i class="fas fa-building"></i> Proveedores Principales</h3>
+                        <p>Los tres grandes proveedores de nube que dominan el mercado:</p>
+                        <table class="tabla-datos">
+                            <thead>
+                                <tr>
+                                    <th>Proveedor</th>
+                                    <th>Servicios clave</th>
+                                    <th>Fortaleza</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>AWS</strong> (Amazon)</td>
+                                    <td>EC2, S3, Lambda, RDS</td>
+                                    <td>Mayor catálogo de servicios</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Azure</strong> (Microsoft)</td>
+                                    <td>App Service, Cosmos DB</td>
+                                    <td>Ecosistema corporativo Microsoft</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>GCP</strong> (Google)</td>
+                                    <td>Cloud Run, BigQuery</td>
+                                    <td>Machine Learning y Big Data</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </article>
+
+                    <!-- Sección 4 -->
+                    <article class="articulo animacion-subir" style="animation-delay: 0.3s;">
+                        <h3><i class="fas fa-rocket"></i> Estrategias de Despliegue</h3>
+                        <p>Diferentes estrategias para llevar tu aplicación a producción e iterar sin fallos:</p>
+                        <ul>
+                            <li><strong>Blue-Green Deployment:</strong> mantener dos entornos idénticos y cambiar el
+                                tráfico de uno al otro.</li>
+                            <li><strong>Canary Release:</strong> desplegar la nueva versión a un pequeño porcentaje de
+                                usuarios primero.</li>
+                            <li><strong>Rolling Update:</strong> actualizar las instancias una a una, sin tiempo de
+                                inactividad.</li>
+                            <li><strong>Serverless:</strong> publicar funciones bajo demanda sin administrar servidores
+                                (Ej. AWS Lambda).</li>
+                        </ul>
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=350&fit=crop"
+                            style="border-radius: var(--radio-grande); width: 100%; margin: 20px 0;" alt="Red global">
+                    </article>
+
+                    <!-- Sección 5 -->
+                    <article class="articulo animacion-subir" style="animation-delay: 0.4s;">
+                        <h3><i class="fas fa-shield-alt"></i> Seguridad en la Nube</h3>
+                        <p>La seguridad es una responsabilidad compartida entre el proveedor y el cliente:</p>
+                        <ul>
+                            <li><strong>Cifrado:</strong> proteger datos en reposo y en tránsito.</li>
+                            <li><strong>IAM:</strong> gestión de identidades y recursos con el principio de menor
+                                privilegio.</li>
+                            <li><strong>Monitoreo:</strong> registrar y alertar sobre actividades sospechosas de forma
+                                automatizada.</li>
+                        </ul>
+                    </article>
+
+                    <!-- Video -->
+                    <article class="articulo animacion-subir" style="animation-delay: 0.5s;">
+                        <h3><i class="fas fa-video"></i> Video de Apoyo</h3>
+                        <p>Conoce más sobre el desarrollo de aplicaciones en la nube:</p>
+                        <div class="contenedor-video">
+                            <iframe src="https://www.youtube.com/embed/M988_fsOSWo" title="Cloud Computing explicado"
+                                allowfullscreen></iframe>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- Barra Lateral -->
+                <div>
+                    <div class="barra-lateral articulo" style="padding: 30px;">
+                        <h4 class="texto-principal margen-abajo-medio">Beneficios de la Nube</h4>
+                        <ul style="padding: 0; margin-bottom: 20px;">
+                            <li>☁️ Escalabilidad elástica</li>
+                            <li>💰 Pago por uso</li>
+                            <li>🌍 Disponibilidad global</li>
+                            <li>🔒 Seguridad avanzada</li>
+                            <li>⚡ Alta disponibilidad</li>
+                            <li>🔄 Recuperación de desastres</li>
+                        </ul>
+
+                        <div class="divisor-seccion" style="margin: 30px 0;"></div>
+
+                        <h4 class="texto-principal margen-abajo-medio">Otros Temas</h4>
+                        <ul class="pie-enlaces" style="padding:0; margin:0;">
+                            <li><a href="tecnologias-web-api.html">→ Tecnologías de Web APIs</a></li>
+                            <li><a href="microservicios.html">→ Microservicios</a></li>
+                            <li><a href="desarrollo-web-api.html">→ Desarrollo de Web API</a></li>
+                            <li><a href="contenedores.html">→ Manejo de Contenedores</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PIE DE PÁGINA ========== -->
+    <footer class="pie-pagina">
+        <div class="contenedor">
+            <div class="contenedor-pie">
+                <div class="pie-columna">
+                    <h5>☕ Café Aromática</h5>
+                    <p class="texto-secundario texto-pequeno">El punto de encuentro entre el buen café artesanal y el
+                        aprendizaje tecnológico.</p>
+                </div>
+                <div class="pie-columna">
+                    <h5>Temas</h5>
+                    <ul class="pie-enlaces">
+                        <li><a href="tecnologias-web-api.html">Tecnologías API</a></li>
+                        <li><a href="microservicios.html">Microservicios</a></li>
+                        <li><a href="desarrollo-web-api.html">Desarrollo API</a></li>
+                        <li><a href="contenedores.html">Contenedores</a></li>
+                        <li><a href="nube.html">Nube</a></li>
+                    </ul>
+                </div>
+                <div class="pie-columna">
+                    <h5>Contacto</h5>
+                    <ul class="pie-enlaces">
+                        <li><a href="#"><i class="fas fa-map-marker-alt" style="width:20px;"></i> CDMX, México</a></li>
+                        <li><a href="#"><i class="fas fa-envelope" style="width:20px;"></i> hola@cafearomatica.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pie-creditos">
+                © 2026 Café Aromática. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

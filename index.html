@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Cafetería Aromática - El mejor café artesanal y contenido sobre tecnologías de desarrollo web.">
+    <title>Cafetería Aromática | Inicio</title>
+    <!-- Iconos FontAwesome (Se mantiene porque es un CDN de iconos estándar) -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <!-- Estilos Personalizados en Español -->
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ========== BARRA DE NAVEGACIÓN ========== -->
+    <nav class="barra-navegacion">
+        <div class="contenedor contenido-navegacion">
+            <a class="logotipo" href="index.html">☕ Café <span>Aromática</span></a>
+            <button class="boton-menu-movil" id="botonMenuMovil"><i class="fas fa-bars"></i></button>
+
+            <div class="enlaces-navegacion" id="enlacesNavegacion">
+                <a class="enlace-nav activo" href="index.html">Inicio</a>
+
+                <div class="contenedor-desplegable">
+                    <a class="enlace-nav" href="#temas">Temas <i class="fas fa-chevron-down texto-pequeno"></i></a>
+                    <div class="menu-desplegable">
+                        <a class="elemento-desplegable" href="tecnologias-web-api.html">Tecnologías de Web APIs</a>
+                        <a class="elemento-desplegable" href="microservicios.html">Microservicios</a>
+                        <a class="elemento-desplegable" href="desarrollo-web-api.html">Desarrollo de Web API</a>
+                        <a class="elemento-desplegable" href="contenedores.html">Manejo de Contenedores</a>
+                        <a class="elemento-desplegable" href="nube.html">Desarrollo en la Nube</a>
+                    </div>
+                </div>
+
+                <a class="enlace-nav" href="#contacto">Contacto</a>
+                <button class="boton boton-principal" onclick="abrirModal('modalReserva')">
+                    <i class="fas fa-calendar-check"></i> Reservar
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== PORTADA ========== -->
+    <header class="portada">
+        <div class="contenedor">
+            <div class="rejilla rejilla-mitad alineacion-centro">
+                <div class="animacion-subir">
+                    <span class="etiqueta margen-abajo-pequeno">Bienvenido</span>
+                    <h1 class="titulo-portada">El arte del <span>buen café</span> y la tecnología</h1>
+                    <p class="texto-portada">Descubre el mundo del desarrollo web mientras disfrutas del mejor café
+                        artesanal. Explora nuestros temas sobre programación del lado del servidor.</p>
+                    <div style="display: flex; gap: 15px;">
+                        <a href="#temas" class="boton boton-principal">Explorar Temas</a>
+                        <a href="#contacto" class="boton boton-borde">Contáctanos</a>
+                    </div>
+                </div>
+                <!-- Espacio negativo minimalista a la derecha -->
+                <div></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== GALERÍA / EXPERIENCIA ========== -->
+    <section class="seccion seccion-alterna">
+        <div class="contenedor">
+            <div class="encabezado-seccion">
+                <h2 class="titulo-seccion">Nuestra Cafetería</h2>
+                <div class="divisor-seccion"></div>
+                <p class="subtitulo-seccion texto-secundario">Un espacio diseñado para inspirar creatividad y
+                    aprendizaje</p>
+            </div>
+
+            <!-- Carrusel Minimalista -->
+            <div class="carrusel animacion-subir" id="carruselGaleria">
+                <div class="carrusel-contenedor" id="carruselContenedor">
+                    <div class="carrusel-diapositiva">
+                        <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1000&h=600&fit=crop"
+                            alt="Interior de cafetería">
+                        <div class="carrusel-texto">Ambiente inspirador para trabajar</div>
+                    </div>
+                    <div class="carrusel-diapositiva">
+                        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1000&h=600&fit=crop"
+                            alt="Café artesanal">
+                        <div class="carrusel-texto">El mejor café de especialidad</div>
+                    </div>
+                    <div class="carrusel-diapositiva">
+                        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1000&h=600&fit=crop"
+                            alt="Granos de café">
+                        <div class="carrusel-texto">Granos seleccionados cuidadosamente</div>
+                    </div>
+                </div>
+
+                <button class="carrusel-boton previo" id="btnCarruselPrevio" aria-label="Anterior"><i
+                        class="fas fa-chevron-left"></i></button>
+                <button class="carrusel-boton siguiente" id="btnCarruselSiguiente" aria-label="Siguiente"><i
+                        class="fas fa-chevron-right"></i></button>
+
+                <div class="carrusel-indicadores" id="carruselIndicadores">
+                    <!-- Generados por JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TEMAS DE ESTUDIO ========== -->
+    <section class="seccion" id="temas">
+        <div class="contenedor">
+            <div class="encabezado-seccion">
+                <h2 class="titulo-seccion">Temas de Estudio</h2>
+                <div class="divisor-seccion"></div>
+                <p class="subtitulo-seccion texto-secundario">Programación del lado del servidor — aprende mientras
+                    disfrutas</p>
+            </div>
+
+            <div class="rejilla rejilla-tercios">
+                <!-- Tarjeta 1 -->
+                <div class="tarjeta">
+                    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&h=300&fit=crop"
+                        class="imagen-tarjeta" alt="Web APIs">
+                    <div class="cuerpo-tarjeta">
+                        <div class="icono-tarjeta"><i class="fas fa-plug"></i></div>
+                        <h3 class="margen-abajo-pequeno">Tecnologías de Web APIs</h3>
+                        <p class="texto-secundario margen-abajo-medio">Explora REST, SOAP, GraphQL y WebSocket. Aprende
+                            cómo las APIs conectan aplicaciones modernas.</p>
+                        <a href="tecnologias-web-api.html" class="boton boton-borde"
+                            style="padding: 6px 16px; font-size: 0.85rem;">Leer más →</a>
+                    </div>
+                </div>
+                <!-- Tarjeta 2 -->
+                <div class="tarjeta">
+                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&h=300&fit=crop"
+                        class="imagen-tarjeta" alt="Microservicios">
+                    <div class="cuerpo-tarjeta">
+                        <div class="icono-tarjeta"><i class="fas fa-cubes"></i></div>
+                        <h3 class="margen-abajo-pequeno">Microservicios</h3>
+                        <p class="texto-secundario margen-abajo-medio">Arquitectura de microservicios: diseño, patrones,
+                            ventajas y comunicación entre servicios.</p>
+                        <a href="microservicios.html" class="boton boton-borde"
+                            style="padding: 6px 16px; font-size: 0.85rem;">Leer más →</a>
+                    </div>
+                </div>
+                <!-- Tarjeta 3 -->
+                <div class="tarjeta">
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&h=300&fit=crop"
+                        class="imagen-tarjeta" alt="Desarrollo API">
+                    <div class="cuerpo-tarjeta">
+                        <div class="icono-tarjeta"><i class="fas fa-code"></i></div>
+                        <h3 class="margen-abajo-pequeno">Desarrollo de Web API</h3>
+                        <p class="texto-secundario margen-abajo-medio">Crea APIs robustas: endpoints, métodos HTTP,
+                            autenticación y buenas prácticas.</p>
+                        <a href="desarrollo-web-api.html" class="boton boton-borde"
+                            style="padding: 6px 16px; font-size: 0.85rem;">Leer más →</a>
+                    </div>
+                </div>
+                <!-- Tarjeta 4 -->
+                <div class="tarjeta">
+                    <img src="https://images.unsplash.com/photo-1605745341112-85968b19335b?w=600&h=300&fit=crop"
+                        class="imagen-tarjeta" alt="Contenedores">
+                    <div class="cuerpo-tarjeta">
+                        <div class="icono-tarjeta"><i class="fas fa-box"></i></div>
+                        <h3 class="margen-abajo-pequeno">Manejo de Contenedores</h3>
+                        <p class="texto-secundario margen-abajo-medio">Docker, imágenes, contenedores y docker-compose
+                            para despliegues eficientes.</p>
+                        <a href="contenedores.html" class="boton boton-borde"
+                            style="padding: 6px 16px; font-size: 0.85rem;">Leer más →</a>
+                    </div>
+                </div>
+                <!-- Tarjeta 5 -->
+                <div class="tarjeta">
+                    <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=600&h=300&fit=crop"
+                        class="imagen-tarjeta" alt="Nube">
+                    <div class="cuerpo-tarjeta">
+                        <div class="icono-tarjeta"><i class="fas fa-cloud"></i></div>
+                        <h3 class="margen-abajo-pequeno">Desarrollo en la Nube</h3>
+                        <p class="texto-secundario margen-abajo-medio">IaaS, PaaS, SaaS y estrategias de despliegue de
+                            aplicaciones en la nube.</p>
+                        <a href="nube.html" class="boton boton-borde"
+                            style="padding: 6px 16px; font-size: 0.85rem;">Leer más →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PREGUNTAS FRECUENTES ========== -->
+    <section class="seccion seccion-alterna">
+        <div class="contenedor">
+            <div class="rejilla rejilla-mitad">
+                <div>
+                    <h2 class="titulo-seccion">Preguntas Frecuentes</h2>
+                    <div class="divisor-seccion" style="margin-left:0;"></div>
+                    <p class="texto-secundario margen-abajo-grande">Resolvemos tus dudas sobre nuestro café y los temas
+                        de estudio que ofrecemos.</p>
+                    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&h=350&fit=crop"
+                        style="border-radius: var(--radio-grande); width: 100%;" alt="Taza de café">
+                </div>
+
+                <div>
+                    <!-- Acordeón 1 -->
+                    <div class="acordeon-item">
+                        <button class="acordeon-boton">¿Qué son las Web APIs? <i
+                                class="fas fa-chevron-down"></i></button>
+                        <div class="acordeon-contenido">
+                            Las Web APIs son interfaces que permiten la comunicación entre diferentes aplicaciones a
+                            través de Internet. Incluyen tecnologías como REST, SOAP, GraphQL y WebSocket, cada una con
+                            sus características.
+                        </div>
+                    </div>
+                    <!-- Acordeón 2 -->
+                    <div class="acordeon-item">
+                        <button class="acordeon-boton">¿Qué ventajas tienen los microservicios? <i
+                                class="fas fa-chevron-down"></i></button>
+                        <div class="acordeon-contenido">
+                            Los microservicios permiten escalar componentes de forma independiente, usar diferentes
+                            tecnologías por servicio, desplegar cambios más rápido y aislar fallos. Son ideales para
+                            aplicaciones grandes.
+                        </div>
+                    </div>
+                    <!-- Acordeón 3 -->
+                    <div class="acordeon-item">
+                        <button class="acordeon-boton">¿Por qué usar Docker en el desarrollo? <i
+                                class="fas fa-chevron-down"></i></button>
+                        <div class="acordeon-contenido">
+                            Docker garantiza que tu aplicación funcione igual en cualquier entorno. Empaqueta el código
+                            con todas sus dependencias, facilitando el despliegue y eliminando problemas de
+                            compatibilidad.
+                        </div>
+                    </div>
+                    <!-- Acordeón 4 -->
+                    <div class="acordeon-item">
+                        <button class="acordeon-boton">¿Cuál es el horario de la cafetería? <i
+                                class="fas fa-chevron-down"></i></button>
+                        <div class="acordeon-contenido">
+                            Abrimos de lunes a viernes de 7:00 AM a 9:00 PM, y los fines de semana de 8:00 AM a 10:00
+                            PM. ¡Te esperamos con el mejor café artesanal!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONTACTO ========== -->
+    <section class="seccion" id="contacto">
+        <div class="contenedor">
+            <div class="encabezado-seccion">
+                <h2 class="titulo-seccion">Contáctanos</h2>
+                <div class="divisor-seccion"></div>
+                <p class="subtitulo-seccion texto-secundario">Escríbenos o visítanos — estamos para ti</p>
+            </div>
+
+            <div class="rejilla rejilla-asimetrica">
+                <!-- Formulario -->
+                <div class="caja-formulario">
+                    <h3 class="margen-abajo-medio texto-principal"><i class="fas fa-envelope"></i> Envíanos un mensaje
+                    </h3>
+                    <form id="formularioContacto" novalidate>
+                        <div class="rejilla rejilla-mitad">
+                            <div class="grupo-formulario">
+                                <label class="etiqueta-formulario">Nombre completo</label>
+                                <input type="text" class="control-formulario" id="entradaNombre"
+                                    placeholder="Tu nombre">
+                                <span class="mensaje-error"></span>
+                            </div>
+                            <div class="grupo-formulario">
+                                <label class="etiqueta-formulario">Correo electrónico</label>
+                                <input type="email" class="control-formulario" id="entradaCorreo"
+                                    placeholder="correo@ejemplo.com">
+                                <span class="mensaje-error"></span>
+                            </div>
+                            <div class="grupo-formulario">
+                                <label class="etiqueta-formulario">Teléfono</label>
+                                <input type="tel" class="control-formulario" id="entradaTelefono"
+                                    placeholder="55 1234 5678">
+                                <span class="mensaje-error"></span>
+                            </div>
+                            <div class="grupo-formulario">
+                                <label class="etiqueta-formulario">Asunto</label>
+                                <select class="control-formulario" id="entradaAsunto">
+                                    <option value="">Selecciona un asunto</option>
+                                    <option value="reservacion">Reservación</option>
+                                    <option value="informacion">Información</option>
+                                    <option value="otro">Otro</option>
+                                </select>
+                                <span class="mensaje-error"></span>
+                            </div>
+                        </div>
+                        <div class="grupo-formulario">
+                            <label class="etiqueta-formulario">Mensaje</label>
+                            <textarea class="control-formulario" id="entradaMensaje" rows="4"
+                                placeholder="Escribe tu mensaje..."></textarea>
+                            <span class="mensaje-error"></span>
+                        </div>
+                        <button type="submit" class="boton boton-principal">
+                            <i class="fas fa-paper-plane"></i> Enviar Mensaje
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Información -->
+                <div>
+                    <h3 class="texto-principal margen-abajo-pequeno"><i class="fas fa-map-marker-alt"></i> Ubicación
+                    </h3>
+                    <p class="texto-secundario margen-abajo-medio">Visítanos en nuestra sucursal principal</p>
+                    <div class="contenedor-video margen-abajo-medio">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3701.5719149613446!2d-102.31335709606428!3d21.912554499699382!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8429ef00584b1fcd%3A0x418da08e0ceffc87!2sEdificio%2055!5e0!3m2!1ses-419!2smx!4v1772157818146!5m2!1ses-419!2smx"
+                            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                    <p class="texto-secundario"><i class="fas fa-clock texto-principal" style="width:20px;"></i>
+                        Lun-Vie: 7:00 AM - 9:00 PM</p>
+                    <p class="texto-secundario"><i class="fas fa-phone texto-principal" style="width:20px;"></i> +52
+                        (55) 1234 5678</p>
+                    <p class="texto-secundario"><i class="fas fa-envelope texto-principal" style="width:20px;"></i>
+                        hola@cafearomatica.com</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PIE DE PÁGINA ========== -->
+    <footer class="pie-pagina">
+        <div class="contenedor">
+            <div class="contenedor-pie">
+                <div class="pie-columna">
+                    <h5>☕ Café Aromática</h5>
+                    <p class="texto-secundario texto-pequeno">El punto de encuentro entre el buen café artesanal y el
+                        aprendizaje tecnológico. Un espacio para crecer y escribir buen código.</p>
+                </div>
+                <div class="pie-columna">
+                    <h5>Temas</h5>
+                    <ul class="pie-enlaces">
+                        <li><a href="tecnologias-web-api.html">Tecnologías API</a></li>
+                        <li><a href="microservicios.html">Microservicios</a></li>
+                        <li><a href="desarrollo-web-api.html">Desarrollo API</a></li>
+                        <li><a href="contenedores.html">Contenedores</a></li>
+                        <li><a href="nube.html">Nube</a></li>
+                    </ul>
+                </div>
+                <div class="pie-columna">
+                    <h5>Contacto</h5>
+                    <ul class="pie-enlaces">
+                        <li><a href="#"><i class="fas fa-map-marker-alt" style="width:20px;"></i> CDMX, México</a></li>
+                        <li><a href="#"><i class="fas fa-envelope" style="width:20px;"></i> hola@cafearomatica.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pie-creditos">
+                © 2026 Café Aromática. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== MODALES ========== -->
+
+    <!-- Modal Reserva -->
+    <div class="modal-fondo" id="modalReserva">
+        <div class="modal-contenido">
+            <div class="modal-cabecera">
+                <h3 class="texto-principal"><i class="fas fa-calendar-check text-gold"></i> Reserva tu Mesa</h3>
+                <button class="boton-cerrar" data-cerrar-modal><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-cuerpo">
+                <p class="texto-secundario margen-abajo-medio">Reserva tu espacio para disfrutar del mejor ambiente.</p>
+                <div class="grupo-formulario">
+                    <label class="etiqueta-formulario">Nombre</label>
+                    <input type="text" class="control-formulario" placeholder="Tu nombre">
+                </div>
+                <div class="rejilla rejilla-mitad">
+                    <div class="grupo-formulario">
+                        <label class="etiqueta-formulario">Fecha</label>
+                        <input type="date" class="control-formulario">
+                    </div>
+                    <div class="grupo-formulario">
+                        <label class="etiqueta-formulario">Hora</label>
+                        <input type="time" class="control-formulario">
+                    </div>
+                </div>
+                <div class="margen-arriba-medio" style="text-align: right;">
+                    <button class="boton boton-borde" data-cerrar-modal style="margin-right: 10px;">Cancelar</button>
+                    <button class="boton boton-principal" data-cerrar-modal>Confirmar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Éxito -->
+    <div class="modal-fondo" id="modalExito">
+        <div class="modal-contenido" style="max-width: 400px; text-align: center;">
+            <div class="modal-cuerpo">
+                <i class="fas fa-check-circle" style="font-size: 3rem; color: var(--color-exito);"></i>
+                <h3 class="margen-arriba-medio texto-principal">¡Mensaje Enviado!</h3>
+                <p class="texto-secundario margen-abajo-medio">Gracias por escribirnos. Te responderemos pronto.</p>
+                <button class="boton boton-principal" data-cerrar-modal>Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Personalizado -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>
